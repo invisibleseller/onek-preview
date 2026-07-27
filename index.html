@@ -47,7 +47,7 @@ const CONCEPTS=[
  {f:"archive.html",   n:"方案三", d:"野外档案馆"},
  {f:"nightpatrol.html",n:"方案四", d:"夜巡头灯"},
  {f:"explore.html",   n:"方案五", d:"探索雨林"},
- {f:"biopulse.html",  n:"方案六", d:"生命信号"},
+ {f:"biopulse.html",  v:"3", n:"方案六", d:"生命信号"},
  {f:"canopy.html",    n:"方案七", d:"垂直雨林"},
 ];
 const tabs=document.getElementById('tabs');
@@ -58,8 +58,9 @@ CONCEPTS.forEach((c,i)=>{
   b.onclick=()=>{
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
     b.classList.add('on');
-    document.getElementById('frame').src=c.f;
-    document.getElementById('openNew').href=c.f;
+    const url=c.f+(c.v?`?v=${c.v}`:'');
+    document.getElementById('frame').src=url;
+    document.getElementById('openNew').href=url;
     location.hash=c.f.replace('.html','');
   };
   tabs.appendChild(b);
