@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneK — 生命信号 BioPulse · 原型</title>
+<style>
+:root{--bg:#050b0a;--ink:#eaffd8;--lime:#b9ff38;--cyan:#2df6d0;--muted:#77968b;--line:rgba(185,255,56,.2);--mono:"SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}button,a{font:inherit}button{color:inherit}
+[data-lang="zh"] .en-only,[data-lang="en"] .zh-only{display:none!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);mix-blend-mode:screen}
+.noise{position:fixed;inset:-30%;opacity:.18;background:radial-gradient(circle at 23% 33%,#16533b 0,transparent 25%),radial-gradient(circle at 72% 60%,#0a4c51 0,transparent 28%);filter:blur(50px);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,3%) scale(1.08)}}
+header{height:68px;display:flex;align-items:center;padding:0 28px;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(5,11,10,.76);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.18em}.brand-mark{width:26px;height:26px;border:1px solid var(--lime);border-radius:50%;position:relative;box-shadow:0 0 18px rgba(185,255,56,.24)}.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--lime)}.brand-mark:before{width:1px;height:36px;left:12px;top:-6px}.brand-mark:after{height:1px;width:36px;top:12px;left:-6px}
+.live{margin-left:28px;font:10px var(--mono);letter-spacing:.2em;color:var(--lime);display:flex;align-items:center;gap:8px}.live i{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime);animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.25}}
+.controls{margin-left:auto;display:flex;align-items:center;gap:12px}.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{border:0;background:transparent;padding:8px 11px;font:10px var(--mono);cursor:pointer}.lang button.on{background:var(--lime);color:#07100c}
+.cta{border:1px solid var(--lime);background:transparent;color:var(--lime);text-decoration:none;padding:9px 15px;font:10px var(--mono);letter-spacing:.1em;transition:.2s}.cta:hover{background:var(--lime);color:#07100c;box-shadow:0 0 24px rgba(185,255,56,.25)}
+main{height:calc(100% - 68px);display:grid;grid-template-columns:minmax(360px,1.25fr) minmax(320px,.75fr);position:relative;z-index:2}
+.field{position:relative;overflow:hidden;border-right:1px solid var(--line)}
+.radar{position:absolute;width:min(70vw,76vh);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;left:48%;top:50%;transform:translate(-50%,-50%);background:repeating-radial-gradient(circle,transparent 0 14.8%,rgba(185,255,56,.12) 15%,transparent 15.3% 29.8%),linear-gradient(90deg,transparent 49.9%,var(--line) 50%,transparent 50.1%),linear-gradient(transparent 49.9%,var(--line) 50%,transparent 50.1%)}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(185,255,56,.42),transparent 13%,transparent);animation:scan 5s linear infinite;filter:drop-shadow(0 0 8px var(--lime))}@keyframes scan{to{transform:rotate(360deg)}}
+.orbit{position:absolute;inset:8%;border:1px dashed rgba(45,246,208,.16);border-radius:50%;animation:spin 35s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+.signal{position:absolute;width:12px;height:12px;border:1px solid var(--cyan);border-radius:50%;background:var(--bg);cursor:pointer;z-index:3;box-shadow:0 0 0 0 rgba(45,246,208,.55);animation:pulse 2s infinite}.signal:after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:var(--cyan);left:3.5px;top:3.5px}.signal:hover,.signal.on{background:var(--cyan);box-shadow:0 0 24px var(--cyan)}@keyframes pulse{60%{box-shadow:0 0 0 16px transparent}}
+.s1{left:24%;top:35%}.s2{left:66%;top:25%;animation-delay:.4s}.s3{left:73%;top:66%;animation-delay:.8s}.s4{left:38%;top:72%;animation-delay:1.2s}.s5{left:48%;top:46%;animation-delay:1.6s}
+.hero{position:absolute;left:34px;top:30px;z-index:4;max-width:620px}.eyebrow{font:10px var(--mono);color:var(--cyan);letter-spacing:.28em;margin-bottom:15px}.hero h1{font-size:clamp(38px,5.3vw,82px);line-height:.91;letter-spacing:-.055em;font-weight:680}.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--lime)}.hero p{max-width:460px;margin-top:20px;color:#a3bdb1;font-size:13px;line-height:1.8}
+.coords{position:absolute;bottom:22px;left:30px;font:10px var(--mono);color:var(--muted);line-height:1.7}.coords b{color:var(--lime);font-weight:400}
+.side{display:grid;grid-template-rows:auto 1fr auto;background:rgba(4,12,10,.5);min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.stat{padding:19px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat b{display:block;font:26px var(--mono);color:var(--lime);letter-spacing:-.06em}.stat span{font:9px var(--mono);color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.feed{padding:22px;overflow:auto}.feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font:10px var(--mono);letter-spacing:.17em;color:var(--muted)}.feed-head span:last-child{color:var(--cyan)}
+.card{position:relative;border:1px solid var(--line);padding:17px 18px 16px 54px;margin-bottom:10px;cursor:pointer;transition:.25s;background:rgba(9,22,18,.55)}.card:hover,.card.on{border-color:var(--cyan);transform:translateX(-5px);background:rgba(14,43,34,.75)}.card .num{position:absolute;left:16px;top:18px;font:10px var(--mono);color:var(--cyan)}.card h3{font-size:16px;margin-bottom:4px}.card .latin{font:italic 10px Georgia;color:var(--muted)}.card .meta{display:flex;gap:12px;margin-top:11px;font:9px var(--mono);color:#8ca399}.card .meta i{font-style:normal;color:var(--lime)}
+.wave{height:18px;display:flex;align-items:center;gap:2px;margin-top:10px}.wave i{display:block;width:2px;height:var(--h);background:var(--cyan);opacity:.55;animation:eq .8s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes eq{to{height:3px;opacity:.2}}
+.mission{border-top:1px solid var(--line);padding:19px 22px;display:flex;gap:15px;align-items:center}.mission .arrow{width:42px;height:42px;border:1px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:18px}.mission h4{font-size:13px}.mission p{font:9px var(--mono);color:var(--muted);margin-top:4px;letter-spacing:.08em}
+.detail{position:absolute;inset:auto 24px 24px auto;width:270px;z-index:5;border:1px solid var(--cyan);background:rgba(3,14,12,.93);padding:18px;backdrop-filter:blur(14px);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}.detail.on{opacity:1;transform:none}.detail .close{position:absolute;right:10px;top:8px;border:0;background:none;cursor:pointer;color:var(--muted)}.detail small{font:9px var(--mono);color:var(--cyan);letter-spacing:.15em}.detail h3{font-size:24px;margin:8px 0}.detail p{font-size:12px;line-height:1.7;color:#a3bdb1}
+@media(max-width:780px){header{padding:0 14px}.live{display:none}.cta{display:none}main{grid-template-columns:1fr}.field{height:58vh;border-right:0;border-bottom:1px solid var(--line)}.side{height:42vh}.hero{left:20px;top:22px}.hero p{display:none}.radar{width:78vh}.stats{display:none}.feed{padding:14px}.mission{display:none}.detail{right:14px;bottom:14px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header>
+  <div class="brand"><span class="brand-mark"></span> ONEK</div>
+  <div class="live"><i></i><span class="zh-only">生态网络在线</span><span class="en-only">ECO NETWORK LIVE</span></div>
+  <div class="controls">
+    <a class="cta zh-only" href="mailto:OneK.CR2018@gmail.com">接入雨林 →</a>
+    <a class="cta en-only" href="mailto:OneK.CR2018@gmail.com">CONNECT →</a>
+  </div>
+</header>
+<main>
+  <section class="field">
+    <div class="radar"><div class="orbit"></div>
+      <button class="signal s1" data-id="0" aria-label="Puma signal"></button>
+      <button class="signal s2" data-id="1" aria-label="Ocelot signal"></button>
+      <button class="signal s3" data-id="2" aria-label="Toucan signal"></button>
+      <button class="signal s4" data-id="3" aria-label="Tapir signal"></button>
+      <button class="signal s5" data-id="4" aria-label="Frog signal"></button>
+    </div>
+    <div class="hero">
+      <div class="eyebrow zh-only">北纬 8.54° · 哥斯达黎加南部</div><div class="eyebrow en-only">8.54° N · SOUTHERN COSTA RICA</div>
+      <h1 class="zh-only">雨林正在<br><em>发出信号</em></h1><h1 class="en-only">The forest<br><em>is transmitting</em></h1>
+      <p class="zh-only">每一次脚步、振翅与低鸣，都在构成一座活着的自然保护区。进入 OneK 的实时生态脉搏。</p>
+      <p class="en-only">Every footstep, wingbeat and call composes a living reserve. Tune into the ecological pulse of OneK.</p>
+    </div>
+    <div class="coords"><b>● LIVE</b><br>08°32'24"N · 83°18'36"W<br><span id="clock">LOCAL 23:41:08</span></div>
+    <div class="detail" id="detail"><button class="close" aria-label="Close">×</button><small id="dtag">SIGNAL 01</small><h3 id="dname"></h3><p id="ddesc"></p></div>
+  </section>
+  <aside class="side">
+    <div class="stats"><div class="stat"><b>180+</b><span class="zh-only">鸟类</span><span class="en-only">Birds</span></div><div class="stat"><b>40+</b><span class="zh-only">哺乳类</span><span class="en-only">Mammals</span></div><div class="stat"><b>24/7</b><span class="zh-only">监测</span><span class="en-only">Monitoring</span></div></div>
+    <div class="feed"><div class="feed-head"><span class="zh-only">最新捕捉信号</span><span class="en-only">LATEST SIGNALS</span><span>05 ACTIVE</span></div><div id="cards"></div></div>
+    <div class="mission"><div class="arrow">↗</div><div><h4 class="zh-only">成为雨林故事的一部分</h4><h4 class="en-only">Become part of the forest story</h4><p class="zh-only">定制生态旅行 · 科研合作</p><p class="en-only">FIELD RESEARCH · PRIVATE EXPEDITIONS</p></div></div>
+  </aside>
+</main>
+<script>
+const species=[
+ {zh:"美洲狮",en:"Puma",latin:"Puma concolor",time:"23:41",zone:"RIDGE 03",zhd:"顶级捕食者刚刚穿过山脊。它的存在意味着这片森林仍拥有完整而健康的食物链。",end:"An apex predator crossed the ridge. Its presence signals a forest with a complete, healthy food web."},
+ {zh:"虎猫",en:"Ocelot",latin:"Leopardus pardalis",time:"02:18",zone:"CREEK 07",zhd:"一只虎猫沿溪流无声移动。红外相机记录了它在同一条路径上的第十二次出现。",end:"An ocelot moved silently along the creek—its twelfth appearance on this camera-trap trail."},
+ {zh:"彩虹巨嘴鸟",en:"Keel-billed Toucan",latin:"Ramphastos sulfuratus",time:"06:04",zone:"CANOPY 02",zhd:"清晨的第一束光抵达树冠，巨嘴鸟的叫声把雨林从夜里唤醒。",end:"First light reaches the canopy as a toucan's call wakes the forest from the night."},
+ {zh:"中美貘",en:"Baird's Tapir",latin:"Tapirus bairdii",time:"04:52",zone:"TRAIL 11",zhd:"这位古老的森林园丁携带种子穿越密林，悄悄塑造着下一代雨林。",end:"This ancient forest gardener carries seeds through the understory, quietly shaping the next rainforest."},
+ {zh:"红眼树蛙",en:"Red-eyed Tree Frog",latin:"Agalychnis callidryas",time:"21:09",zone:"POND 04",zhd:"雨后湿度升高，蛙鸣成为夜间生态系统最清晰的脉冲。",end:"After rain, rising humidity turns frog calls into the clearest pulse of the nocturnal ecosystem."}
+];
+const cards=document.getElementById("cards"),detail=document.getElementById("detail");
+species.forEach((s,i)=>{const c=document.createElement("article");c.className="card";c.dataset.id=i;c.innerHTML=`<span class="num">0${i+1}</span><h3><span class="zh-only">${s.zh}</span><span class="en-only">${s.en}</span></h3><div class="latin">${s.latin}</div><div class="meta"><span><i>${s.time}</i> LOCAL</span><span>${s.zone}</span></div><div class="wave">${[9,15,5,12,17,7,14,4,11,16,8,13,6,17,10].map((h,n)=>`<i style="--h:${h}px;--d:${n*.04}s"></i>`).join("")}</div>`;c.onclick=()=>show(i);cards.appendChild(c)});
+function show(i){document.querySelectorAll(".card,.signal").forEach(x=>x.classList.toggle("on",+x.dataset.id===i));const s=species[i],en=document.documentElement.dataset.lang==="en";document.getElementById("dtag").textContent=`SIGNAL 0${i+1} · ${s.zone}`;document.getElementById("dname").textContent=en?s.en:s.zh;document.getElementById("ddesc").textContent=en?s.end:s.zhd;detail.classList.add("on")}
+document.querySelectorAll(".signal").forEach(x=>x.onclick=()=>show(+x.dataset.id));document.querySelector(".close").onclick=()=>detail.classList.remove("on");
+setInterval(()=>{document.getElementById("clock").textContent="LOCAL "+new Date().toLocaleTimeString("en-GB",{timeZone:"America/Costa_Rica"})},1000);
+</script>
+</body>
+</html>
