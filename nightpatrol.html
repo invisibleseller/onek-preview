@@ -16,7 +16,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{height:100%;}
-  body{background:var(--night);color:var(--paper);font-family:var(--sans);overflow:hidden;cursor:none;}
+  body{background:var(--night);color:var(--paper);font-family:var(--sans);overflow:hidden;cursor:none;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;}
   [data-lang="zh"] .en-only{display:none !important;}
   [data-lang="en"] .zh-only{display:none !important;}
   body.intro-open .scene-ui{opacity:0;}
@@ -212,7 +212,17 @@ function setLight(x,y){
   });
 }
 addEventListener('pointermove',e=>setLight(e.clientX,e.clientY));
-addEventListener('touchmove',e=>{const t=e.touches[0];setLight(t.clientX,t.clientY);},{passive:true});
+/* mobile: finger = headlamp; block scroll/pull-to-refresh */
+const touchLight=e=>{
+  const t=e.touches[0];
+  if(!t)return;
+  if(!e.target.closest('button,a,.lang-toggle'))e.preventDefault();
+  setLight(t.clientX,t.clientY);
+};
+addEventListener('touchstart',touchLight,{passive:false});
+addEventListener('touchmove',touchLight,{passive:false});
+/* smaller beam on phones: keeps the hunt fun and the finger doesn't cover the reveal */
+if(Math.min(innerWidth,innerHeight)<600)root.style.setProperty('--r','150px');
 function dawn(){
   document.body.classList.add('dawn');
   document.getElementById('dawnBtn').classList.remove('show');
